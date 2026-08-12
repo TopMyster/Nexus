@@ -62,7 +62,7 @@ body {
     max-width: 700px;
     min-width: 300px;
     background-color: var(--bg-color);
-    margin: 40px 0 65px 0
+    margin: 40px auto 65px auto;
 }
 
 .search-box input {
