@@ -51,7 +51,7 @@ export default function App() {
        const testedURL = new URL(hasProtocol ? query.trim() : `https://${query.trim()}`)
 
        if (testedURL.hostname.split("."). length > 1) {
-        window.open(testedURL, "_self")
+        window.location.href = (testedURL, "_self")
         return
        }
       } catch(e) {
@@ -65,7 +65,7 @@ export default function App() {
     setIsQuestion(isAIQuestion)
 
     if (!isAIQuestion) {
-      window.open(`https://www.google.com/search?q=${encodeURIComponent(query)}`, "_self")
+      window.location.href = `https://www.google.com/search?q=${encodeURIComponent(query)}`
     }
   }
 
