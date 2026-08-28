@@ -51,7 +51,7 @@ export default function App() {
        const testedURL = new URL(hasProtocol ? query.trim() : `https://${query.trim()}`)
 
        if (testedURL.hostname.split("."). length > 1) {
-        window.location.href = (testedURL)
+        window.location.href = testedURL
         return
        }
       } catch(e) {
