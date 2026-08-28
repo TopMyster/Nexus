@@ -48,10 +48,10 @@ export default function App() {
     if (urlLike) {
       try {
        const hasProtocol = /^https?:\/\//i.test(query.trim())
-       const testedURL = new URL(hasProtocol ? query.trim() : `https://${query.trim()}`)
+       const testedURL: URL = new URL(hasProtocol ? query.trim() : `https://${query.trim()}`)
 
        if (testedURL.hostname.split("."). length > 1) {
-        window.location.href = testedURL
+        window.location.href = testedURL.toString()
         return
        }
       } catch(e) {
@@ -96,12 +96,12 @@ export default function App() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          model: 'openai/gpt-4o-mini',
-          max_tokens: 10,
+          models: [
+            'meta-llama/llama-3.1-8b-instruct',
+            'openai/gpt-4o-mini'
+          ],
+          max_tokens: 2,
           temperature: 0,
-          reasoning: {
-            enabled: false
-          },
           messages: [
             {
               role: 'system',
