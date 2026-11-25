@@ -1,7 +1,7 @@
 # Nexus
-### An AI-Powered Startpage and Search Engine
+### A way to split your search queries and AI answered questions on all browsers
 
-https://github.com/user-attachments/assets/67e1b7cf-bb60-42f2-a076-b9acfc2ee266
+https://github.com/user-attachments/assets/f275a39e-0dfe-4658-a4db-df37d3495774
 
 Sometimes we want to rely on AI, and at other times we don't and Nexus understands that. Nexus uses AI to decide whether you're asking a question or typing in a search term.
 
@@ -46,7 +46,7 @@ npm run dev
 
 ## How It Works
 
-When you enter a query, Nexus uses AI to classify whether it looks like a **question** or a **search term**. Based on that classification, it routes you to the appropriate experience, an AI-generated answer or a Google results page.
+When you enter a query, Nexus uses an LLM to classify whether it looks like a **question** or a **search term**. Based on that classification, it routes you to the appropriate experience, an AI-generated answer or a Google results page.
 
 ## Contributing
 
