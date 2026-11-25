@@ -72,21 +72,26 @@ export default function App() {
   async function checkQuestion(query: string) {
     const prompt = 
     `
-      You are a routing assistant for a search engine. Your job is to analyze the user's query and determine if it is a question and requires a conversational AI answer (true) or if it is a simple search keyword/phrase/single word (false).
+          You are a routing assistant for a search engine. Determine whether a user query should return a conversational AI answer (true) or standard search results for a keyword/navigational query (false).
 
-      Classification Rules:
-      - If the query is a question or asking for a specific link = true
-      - If the query is a simple search term, navigational phrase, simple phrase, single word, or localized keyword = false
-
-      Examples:
-      Query: "Why is the sky blue?" -> true
-      Query: "weather in Tokyo" -> false
-      Query: "How do I fix a leaky faucet?" -> true      
-      Query: "fast food near me" -> false
-      Query: "give the link to a fast food site" -> true
-      Query: "Spain soccer match" -> false
-
-      Respond with EXACTLY the word "true" or "false". Do not include any punctuation, quotes, markdown formatting, explanations, or extra text.
+          Return "true" when:
+          - The query asks a question (even if short, lowercase, missing punctuation, or phrased casually, such as "is X safe", "what is X", "can I use X").
+          - The query asks for advice, comparison, explanation, or a specific link.
+          
+          Return "false" when:
+          - The query is a keyword lookup, entity name, topic, navigational phrase, or local search without a question or request (e.g., "ladybird browser", "weather in Tokyo", "fast food near me", "Spain soccer match").
+          
+          Examples:
+          Query: "Why is the sky blue?" -> true
+          Query: "is guitar considered hard to learn?" -> true
+          Query: "learning guitar" -> false
+          Query: "weather in Tokyo" -> false
+          Query: "How do I fix a leaky faucet?" -> true
+          Query: "fast food near me" -> false
+          Query: "give the link to a fast food site" -> true
+          Query: "Spain soccer match" -> false
+          
+          Respond with ONLY the exact word true or false. No punctuation, quotes, markdown, or extra text.
     `
     try {
       const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
