@@ -70,27 +70,27 @@ export default function App() {
   }
 
   async function checkQuestion(query: string) {
-    const prompt = 
+    const prompt =
     `
           You are a routing assistant for a search engine. Determine whether a user query should return a conversational AI answer (true) or standard search results for a keyword/navigational query (false).
 
           Return "true" when:
-          - The query asks a question (even if short, lowercase, missing punctuation, or phrased casually, such as "is X safe", "what is X", "can I use X").
+          - The query asks a question (even if short, lowercase, missing question mark, or phrased casually, such as "is X safe", "What is X?", "Can I use X").
           - The query asks for advice, comparison, explanation, or a specific link.
-          
+
           Return "false" when:
           - The query is a keyword lookup, entity name, topic, navigational phrase, or local search without a question or request (e.g., "ladybird browser", "weather in Tokyo", "fast food near me", "Spain soccer match").
-          
+
           Examples:
           Query: "Why is the sky blue?" -> true
           Query: "is guitar considered hard to learn?" -> true
           Query: "learning guitar" -> false
           Query: "weather in Tokyo" -> false
-          Query: "How do I fix a leaky faucet?" -> true
+          Query: "How do I fix a leaky faucet" -> true
           Query: "fast food near me" -> false
           Query: "give the link to a fast food site" -> true
           Query: "Spain soccer match" -> false
-          
+
           Respond with ONLY the exact word true or false. No punctuation, quotes, markdown, or extra text.
     `
     try {
@@ -161,7 +161,7 @@ export default function App() {
           <motion.h1 key={"logo"} initial={{ scale: 1.3 }} animate={{ scale: 1 }} whileTap={{ scale: 0.8 }} className='logo' onClick={() => {window.open("https://github.com/TopMyster/Nexus","_blank")}}>Nexus</motion.h1>
           <motion.div key={"search-box"}  className='search-box' initial={{ scale: 0.7, opacity: 0, boxShadow: "0px 16px 32px rgba(0, 0, 0, 0.048)" }} animate={{ scale: 1, opacity: 1 }} whileHover={{ boxShadow: "0px 16px 32px rgba(0, 0, 0, 0.08)" }}>
             <input key={"search-input"} autoComplete="on"  placeholder='Search anything...' value={searchQuery} onChange={(e) => {setSearchQuery(e.target.value)}} onKeyDown={(e) => {if (e.key === "Enter") {search(e.currentTarget.value)}}}/>
-            <motion.button key={"search-submit"}  initial={{ scale: 1.05 }} whileTap={{ scale: 0.85 }} onClick={() => {search(searchQuery)}}>
+            <motion.button key={"search-submit"}  initial={{ scale: 1.05 }} whileTap={{ scale: 0.85, filter: "blur(2px)" }} onClick={() => {search(searchQuery)}}>
               <motion.span key={"shimmer"} className='shimmer'/>
               <div key={"btn-txt"} style={{ display: 'flex', flexDirection: "row", gap: 3 }}>
                 <IoSearch key={"search-icon"} size={15}/>Search
@@ -188,7 +188,7 @@ export default function App() {
         </>
       )}
       {isSettings && !isQuestion && (
-        <motion.div key={"settings"}  className='settings' initial={{ y: 100 ,scale: 1.2, opacity: 0 }} animate={{ y: 0, scale: 1, opacity: 1 }} exit={{ scale: 0.6, opacity: 0 }}>
+        <motion.div key={"settings"}  className='settings' initial={{ y: 100 ,scale: 1.2, opacity: 0, filter: "blur(5px)" }} animate={{ y: 0, scale: 1, opacity: 1, filter: "none" }} exit={{ scale: 0.6, opacity: 0 }}>
           <div>
             <h3 key={"or-header"}  style={{ margin: "0px 5px 0px" }}>OpenRouter</h3>
             <h5 key={"or-smalltxt"}  style={{ margin: "8px 0px 25px", opacity: 0.5, fontWeight: 400 }}>Please enter your API Key in settings</h5>
