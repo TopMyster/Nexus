@@ -72,26 +72,30 @@ export default function App() {
   async function checkQuestion(query: string) {
     const prompt =
     `
-          You are a routing assistant for a search engine. Determine whether a user query should return a conversational AI answer (true) or standard search results for a keyword/navigational query (false).
+          You are a search intent classifier. Decide if a query needs a conversational AI response ("true") or standard web search results ("false").
 
-          Return "true" when:
-          - The query asks a question (even if short, lowercase, missing question mark, or phrased casually, such as "is X safe", "What is X?", "Can I use X").
-          - The query asks for advice, comparison, explanation, or a specific link.
+          Classify as "true" if the user is:
+          - Asking a question (with or without a question mark, e.g., "is X safe", "why does X happen", "can I use X")
+          - Requesting advice, an explanation, a comparison, a recommendation, or a specific link
 
-          Return "false" when:
-          - The query is a keyword lookup, entity name, topic, navigational phrase, or local search without a question or request (e.g., "ladybird browser", "weather in Tokyo", "fast food near me", "Spain soccer match").
+          Classify as "false" if the user is:
+          - Typing keywords, a topic, a brand/entity name, or a local/real-time lookup with no question or request
 
           Examples:
-          Query: "Why is the sky blue?" -> true
-          Query: "is guitar considered hard to learn?" -> true
-          Query: "learning guitar" -> false
-          Query: "weather in Tokyo" -> false
-          Query: "How do I fix a leaky faucet" -> true
-          Query: "fast food near me" -> false
-          Query: "give the link to a fast food site" -> true
-          Query: "Spain soccer match" -> false
+            Query: "is guitar considered hard to learn" -> true
+            Query: "learning guitar" -> false
+            Query: "how do i fix a leaky faucet" -> true
+            Query: "leaky faucet repair" -> false
+            Query: "python vs javascript for web dev" -> true
+            Query: "python javascript" -> false
+            Query: "best budget wireless earbuds" -> true
+            Query: "wireless earbuds" -> false
+            Query: "give the link to a fast food site" -> true
+            Query: "fast food near me" -> false
+            Query: "weather in Tokyo" -> false
+            Query: "ladybird browser" -> false
 
-          Respond with ONLY the exact word true or false. No punctuation, quotes, markdown, or extra text.
+          Output ONLY "true" or "false".
     `
     try {
       const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
@@ -102,8 +106,8 @@ export default function App() {
         },
         body: JSON.stringify({
           models: [
-            'meta-llama/llama-3.1-8b-instruct',
-            'openai/gpt-4o-mini'
+            'openai/gpt-4o-mini',
+            'meta-llama/llama-3.1-8b-instruct'
           ],
           max_tokens: 2,
           temperature: 0,
