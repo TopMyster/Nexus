@@ -49,7 +49,7 @@ export default function AISearch({query, api_key}: Props) {
                 'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                model: 'deepseek/deepseek-v4-flash',
+                model: 'deepseek/deepseek-v4.1-flash',
                 messages: [
                     {
                         role: 'system',
@@ -58,6 +58,17 @@ export default function AISearch({query, api_key}: Props) {
                     {
                         role: 'user',
                         content: query
+                    }
+                ],
+                tools: [
+                    {
+                        type: 'openrouter:web_search',
+                        parameters: {
+                            engine: 'parallel',
+                            mode: 'turbo',
+                            max_results: 5,
+                            max_total_results: 5
+                        }
                     }
                 ]
                 }),
