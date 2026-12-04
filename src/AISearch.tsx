@@ -49,7 +49,7 @@ export default function AISearch({query, api_key}: Props) {
                 'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                model: 'deepseek/deepseek-v4.1-flash',
+                model: 'deepseek/deepseek-v4.1-flash-1017',
                 messages: [
                     {
                         role: 'system',
